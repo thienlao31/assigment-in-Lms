@@ -1,0 +1,52 @@
+:root {
+  --bg: #f4f6fa; --card: #ffffff; --text: #1c2333; --muted: #6a7385; --line: #dde2ea;
+  --accent: #2f5fd0; --accent-text: #ffffff; --danger: #c93636; --ok: #1b8a4b; --warn: #b8780a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --card: #1b2029; --text: #e6e9ef; --muted: #9aa3b5; --line: #323a49;
+    --accent: #6c93ff; --accent-text: #0d1220; --danger: #ff7b7b; --ok: #4fd58a; --warn: #f0b24a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+header { max-width: 1000px; margin: 0 auto; padding: 20px 16px 0; }
+header h1 { margin: 0; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+h2 { margin-top: 0; font-size: 18px; }
+.muted { color: var(--muted); margin: 2px 0 0; }
+
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.wide { grid-column: 1 / -1; }
+input, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+input.invalid { border-color: var(--danger); }
+
+button { font: inherit; cursor: pointer; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text);
+         padding: 7px 14px; border-radius: 6px; }
+button.secondary { background: transparent; color: var(--accent); }
+button.danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+button.small { padding: 4px 10px; font-size: 13px; }
+.buttons { display: flex; gap: 8px; }
+
+#message { margin-top: 10px; min-height: 22px; font-size: 14px; }
+#message.ok { color: var(--ok); }
+#message.error { color: var(--danger); }
+
+.list-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.list-head h2 { margin: 0; }
+.badge { background: var(--accent); color: var(--accent-text); border-radius: 999px; padding: 1px 9px; font-size: 13px; }
+#search { min-width: 240px; }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
+td.actions { white-space: nowrap; }
+td .desc { color: var(--muted); font-size: 13px; }
+.status { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.status.overdue { color: var(--danger); }
+.status.soon { color: var(--warn); }
+.status.open { color: var(--ok); }

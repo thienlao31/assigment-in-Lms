@@ -1,0 +1,35 @@
+### IntelliJ HTTP Client. Start the server first: npm start
+@host = http://localhost:3000
+
+### GET /items -> 200
+GET {{host}}/items
+
+### GET /items/:id -> 200 (404 if missing)
+GET {{host}}/items/1
+
+### POST /items -> 201
+POST {{host}}/items
+Content-Type: application/json
+
+{"title": "Unit Testing", "description": "JUnit 5 tests", "course": "Software Testing", "due_date": "2027-03-10", "max_points": 40}
+
+### PUT /items/:id (all fields) -> 200
+PUT {{host}}/items/1
+Content-Type: application/json
+
+{"title": "Console E-Commerce in Java", "description": "Updated description", "course": "Object-Oriented Programming", "due_date": "2026-10-25", "max_points": 100}
+
+### PATCH /items/:id (only some fields) -> 200
+PATCH {{host}}/items/1
+Content-Type: application/json
+
+{"max_points": 90}
+
+### Invalid data -> 400
+POST {{host}}/items
+Content-Type: application/json
+
+{"title": "", "course": "X", "due_date": "2027-13-40", "max_points": 500}
+
+### DELETE /items/:id -> 204
+DELETE {{host}}/items/5

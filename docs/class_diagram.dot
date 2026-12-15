@@ -1,0 +1,42 @@
+digraph Classes {
+  rankdir=BT; nodesep=0.45; ranksep=0.8; splines=true;
+  node [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#FFFFE0"];
+  edge [fontname="Helvetica", fontsize=9];
+
+  Assignment [label="{Assignment|- id: String\l- title: String\l- description: String\l- course: String\l- dueDate: LocalDate\l- maxPoints: int\l|+ getId(): String\l+ setId(String)\l+ getTitle(): String\l+ setTitle(String)\l+ getDescription(): String\l+ setDescription(String)\l+ getCourse(): String\l+ setCourse(String)\l+ getDueDate(): LocalDate\l+ setDueDate(LocalDate)\l+ getMaxPoints(): int\l+ setMaxPoints(int)\l}"];
+
+  Repo [label="{«interface»\nAssignmentRepository|+ save(Assignment): Assignment\l+ findById(String): Optional\<Assignment\>\l+ findAll(): List\<Assignment\>\l+ update(Assignment): boolean\l+ deleteById(String): boolean\l+ getStorageName(): String\l+ close(): void\l}", fillcolor="#FFE9C9"];
+
+  Pg [label="{PostgresAssignmentRepository|- url: String\l- user: String\l- password: String\l|+ save(Assignment)\l+ findById(String)\l+ findAll()\l+ update(Assignment)\l+ deleteById(String)\l- connect(): Connection\l- map(ResultSet): Assignment\l}", fillcolor="#E0F0FF"];
+  Mongo [label="{MongoAssignmentRepository|- client: MongoClient\l- collection: MongoCollection\<Document\>\l|+ save(Assignment)\l+ findById(String)\l+ findAll()\l+ update(Assignment)\l+ deleteById(String)\l- toDocument(Assignment)\l- toAssignment(Document)\l}", fillcolor="#E0F0FF"];
+  Mem [label="{InMemoryAssignmentRepository|- storage: Map\<String, Assignment\>\l- nextId: int\l|+ save(Assignment)\l+ findById(String)\l+ findAll()\l+ update(Assignment)\l+ deleteById(String)\l}", fillcolor="#E0F0FF"];
+
+  Service [label="{AssignmentService|- repository: AssignmentRepository\l|+ create(title, description, course, dueDate, maxPoints): Assignment\l+ getById(String): Assignment\l+ getAll(): List\<Assignment\>\l+ update(Assignment): Assignment\l+ delete(String)\l+ findByCourse(String): List\<Assignment\>\l+ findOverdue(): List\<Assignment\>\l+ findDueWithin(int): List\<Assignment\>\l- validate(Assignment)\l}", fillcolor="#E8F5E0"];
+
+  Factory [label="{RepositoryFactory|- config: AppConfig\l|+ create(type: String): AssignmentRepository\l}", fillcolor="#E8F5E0"];
+  Config [label="{AppConfig|- props: Properties\l|+ get(key: String): String\l}", fillcolor="#E8F5E0"];
+  UI [label="{ConsoleUI|- factory: RepositoryFactory\l- repository: AssignmentRepository\l- service: AssignmentService\l|+ start(): void\l- create() / update() / delete()\l- switchStorage()\l}", fillcolor="#F0E4F8"];
+  Main [label="{Main|+ main(args: String[]): void\l}", fillcolor="#F0E4F8"];
+  NotFound [label="{AssignmentNotFoundException||}", fillcolor="#F5D9D9"];
+  RepoEx [label="{RepositoryException||}", fillcolor="#F5D9D9"];
+
+  edge [arrowhead=empty, style=dashed];
+  Pg -> Repo; Mongo -> Repo; Mem -> Repo;
+
+  edge [arrowhead=open, style=solid];
+  Service -> Repo [label="uses (only the interface)\n1"];
+  Repo -> Assignment [style=dashed, label="stores"];
+  UI -> Service [label="uses"];
+  UI -> Factory [label="uses"];
+  Factory -> Config [label="reads"];
+  Main -> UI [style=dashed, label="creates"];
+  Main -> Factory [style=dashed, label="creates"];
+
+  edge [arrowhead=open, style=dashed];
+  Factory -> Pg [label="«creates»"];
+  Factory -> Mongo [label="«creates»"];
+  Factory -> Mem [label="«creates»"];
+  Service -> NotFound [label="throws"];
+  Pg -> RepoEx [label="throws"];
+  Mongo -> RepoEx [label="throws"];
+}

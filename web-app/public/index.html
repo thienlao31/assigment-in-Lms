@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LMS Assignments</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>LMS Assignments</h1>
+    <p class="muted">Learning Management System - create, view, edit and delete assignments</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">New assignment</h2>
+      <form id="item-form" novalidate>
+        <label>Title
+          <input name="title" maxlength="150" required placeholder="e.g. REST API with Node.js">
+        </label>
+        <label>Course
+          <input name="course" maxlength="100" required placeholder="e.g. Web Development">
+        </label>
+        <label>Due date
+          <input name="due_date" type="date" required>
+        </label>
+        <label>Max points (1-100)
+          <input name="max_points" type="number" min="1" max="100" required value="100">
+        </label>
+        <label class="wide">Description
+          <textarea name="description" rows="3" maxlength="2000" placeholder="Optional"></textarea>
+        </label>
+        <div class="wide buttons">
+          <button type="submit" id="save-btn">Create</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div id="message" role="status"></div>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>All assignments <span id="count" class="badge">0</span></h2>
+        <input id="search" type="search" placeholder="Search by title or course...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Title</th><th>Course</th><th>Due date</th><th>Points</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="muted" hidden>No assignments found.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
